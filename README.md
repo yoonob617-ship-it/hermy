@@ -34,3 +34,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 헤르메스의 역할
+
+```mermaid
+flowchart LR
+    A[데모 목표] --> B[Hermy due API]
+    B --> C[hermy_due.py]
+    C --> D[Hermy 앱 알림함]
+    C --> E[Slack 채널]
+    D --> F[사용자 확인/인증]
+    E --> F
+    F --> A
+```
