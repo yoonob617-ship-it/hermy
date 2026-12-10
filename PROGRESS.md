@@ -83,5 +83,14 @@
 ## 잘라낸 범위
 - 아직 없음
 
+## STEP 7 — PWA 마무리/배포
+- [x] manifest 및 standalone 메타데이터 보완
+- [x] 180/192/512 PNG 아이콘 및 apple-touch-icon 생성
+- [x] 서비스워커 오프라인 기본 페이지·캐시 fallback 구현
+- [x] `npm run build` 및 Vitest 7개 통과
+- [x] PWA 변경 커밋 — `e2f28f9`
+- [ ] GitHub 비공개 저장소 push — GitHub CLI 인증 대기
+- [ ] Vercel 연결·환경변수 등록·배포 URL smoke test
+
 ## 블로커 및 결정
 - 아직 없음
