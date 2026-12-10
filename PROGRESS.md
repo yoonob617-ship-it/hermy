@@ -94,7 +94,7 @@
 - [x] Vercel 환경변수 등록 후 Production 배포 Ready 확인
 - [x] 배포 URL smoke test — `https://hermy-pied.vercel.app/` HTTP 200
 - [x] manifest/service worker/icon endpoint 검증 — 모두 HTTP 200
-- [ ] Supabase Auth Site URL/Redirect URL에 Production URL 추가
+- [x] Supabase Auth Site URL/Redirect URL에 Production URL 추가 및 이메일 로그인 확인
 
 ## 블로커 및 결정
 - 아직 없음
