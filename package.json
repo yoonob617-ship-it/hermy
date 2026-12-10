@@ -7,8 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx scripts/seed.ts",
-    "test:rls": "tsx scripts/rls-test.ts"
+    "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
+    "test:rls": "node --env-file=.env.local --import tsx scripts/rls-test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
