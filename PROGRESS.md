@@ -8,6 +8,7 @@
 - [x] Next.js 15 + TypeScript + Tailwind 기반 프로젝트 생성 — App Router, `src/` 사용
 - [x] Supabase, zod, web-push, canvas-confetti, Vitest 의존성 설치
 - [x] `.env.local.example` 작성 및 로컬 HERMES/VAPID 값 생성
+- [x] 사용자가 입력한 OpenAI 설정 정규화 및 `/v1/models` 인증·모델 확인 — HTTP 200
 - [x] 기본 실행 화면 확인 — `http://localhost:3000/` HTTP 200
 - [x] `npm run build` 통과 — Next.js 15.5.29
 - [x] STEP 0 git 커밋
