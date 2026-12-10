@@ -91,7 +91,10 @@
 - [x] PWA 변경 커밋 — `e2f28f9`
 - [x] GitHub 비공개 저장소 push — `https://github.com/yoonob617-ship-it/hermy`
 - [x] Vercel에서 GitHub 저장소 import 및 `hermy` 프로젝트 생성 확인
-- [ ] Vercel 배포 완료·환경변수 등록·배포 URL smoke test — 프로젝트 화면에서 배포가 완료되지 않아 대기
+- [x] Vercel 환경변수 등록 후 Production 배포 Ready 확인
+- [x] 배포 URL smoke test — `https://hermy-pied.vercel.app/` HTTP 200
+- [x] manifest/service worker/icon endpoint 검증 — 모두 HTTP 200
+- [ ] Supabase Auth Site URL/Redirect URL에 Production URL 추가
 
 ## 블로커 및 결정
 - 아직 없음
