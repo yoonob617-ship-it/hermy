@@ -4,8 +4,11 @@
 
 ## STEP 0 — 프로젝트 초기화
 - [x] 완료 조건 정의 및 실행 확인
-- [x] Next.js 15 + TypeScript + Tailwind 기반 프로젝트 생성
-- [x] 기본 실행 화면 확인 — `http://127.0.0.1:3000/` HTTP 200
+- [x] Node.js 20 이상, git, Python 확인 — Node 26.2.0 / git 2.56.1 / Python 3.14.9
+- [x] Next.js 15 + TypeScript + Tailwind 기반 프로젝트 생성 — App Router, `src/` 사용
+- [x] Supabase, zod, web-push, canvas-confetti, Vitest 의존성 설치
+- [x] `.env.local.example` 작성 및 로컬 HERMES/VAPID 값 생성
+- [x] 기본 실행 화면 확인 — `http://localhost:3000/` HTTP 200
 - [x] `npm run build` 통과 — Next.js 15.5.29
 - [x] STEP 0 git 커밋
 
