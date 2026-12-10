@@ -1,0 +1,9 @@
+{
+  "name": "헤르미",
+  "short_name": "Hermy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#ffb800",
+  "icons": []
+}

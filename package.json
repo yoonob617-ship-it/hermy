@@ -13,7 +13,8 @@
     "test": "vitest run",
     "smoke:proof": "node --env-file=.env.local --import tsx scripts/smoke-proof.ts",
     "smoke:step4": "node --env-file=.env.local --import tsx scripts/smoke-step4.ts",
-    "smoke:step5": "node --env-file=.env.local --import tsx scripts/smoke-step5.ts"
+    "smoke:step5": "node --env-file=.env.local --import tsx scripts/smoke-step5.ts",
+    "smoke:step6": "node --env-file=.env.local --import tsx scripts/smoke-step6.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -32,6 +33,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/web-push": "^3.6.4",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
     "tailwindcss": "^4",

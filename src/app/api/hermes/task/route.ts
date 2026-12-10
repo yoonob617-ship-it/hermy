@@ -1,0 +1,8 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import { z } from "zod";
+const schema = z.object({ goalId: z.string().uuid(), title: z.string().min(1), detail: z.string().default(""), proofHint: z.string().default(""), tip: z.record(z.string(), z.unknown()).nullable().optional(), question: z.string().nullable().optional() });
+function admin() { return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { autoRefreshToken: false, persistSession: false } }); }
+function ok(request: Request) { return Boolean(process.env.HERMES_TOKEN && request.headers.get("x-hermes-token") === process.env.HERMES_TOKEN); }
+function today() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date()); }
+export async function POST(request: Request) { if (!ok(request)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); try { const body = schema.parse(await request.json()); const client = admin(); const { data, error } = await client.from("tasks").upsert({ goal_id: body.goalId, date: today(), day_no: 1, title: body.title, detail: body.detail, proof_hint: body.proofHint, tip: body.tip ?? null, question: body.question ?? null, status: "todo", source: "hermes" }, { onConflict: "goal_id,date" }).select("id, goal_id, date, title, detail, proof_hint, tip, question, status, source").single(); if (error) return NextResponse.json({ error: error.message }, { status: 500 }); return NextResponse.json({ task: data }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Task creation failed" }, { status: 400 }); } }

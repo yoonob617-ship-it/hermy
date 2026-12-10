@@ -70,8 +70,15 @@
 - [x] Vitest 7개 통과 및 `npm run build` 통과
 - [x] STEP 5 git 커밋
 
-## STEP 6 — 테스트/모바일 QA/배포
-- [ ]
+## STEP 6 — Hermes 운영/웹 푸시/발표 UI
+- [x] `/api/hermes/*`에 `X-Hermes-Token` 검사 및 401 응답 구현
+- [x] `/api/hermes/due`에 체크인·잔소리·레벨업 맥락과 최근 5일 기록 계산 구현
+- [x] `/api/push/subscribe`, VAPID 웹 푸시 저장, 서비스워커 push/notificationclick 구현
+- [x] 아이폰 홈 화면 추가 안내와 웹 푸시 권한 UI 구현
+- [x] 헤르메스 작동 로그와 말투별 잔소리 미리보기 UI 구현
+- [x] `curl` smoke: 토큰 없음 401, 토큰 있음 200, notify 200 및 notifications read-back 확인
+- [x] `npm run build` 통과 및 Vitest 7개 통과
+- [x] STEP 6 git 커밋
 
 ## 잘라낸 범위
 - 아직 없음
