@@ -50,3 +50,11 @@ export function nextUnclaimedNotifySlot(notifyTimes: string[], now: string, clai
   const slot = `${today} ${candidate}`;
   return claimedSlots.includes(slot) ? null : slot;
 }
+
+export function advanceDemoDay(state: GoalRuleState, demoDate: string) {
+  return applyPassedProof(state, demoDate);
+}
+
+export function isCheatDay(rewards: Array<{ status: string; use_date: string | null }>, today: string) {
+  return rewards.some((reward) => reward.status === "scheduled" && reward.use_date === today);
+}

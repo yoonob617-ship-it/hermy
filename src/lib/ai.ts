@@ -63,8 +63,9 @@ export async function generateToday(input: { title: string; shortTermGoal: strin
   return { title: "오늘의 한 걸음", detail: "목표를 위해 5분만 행동해요.", proofHint: "실천한 내용을 사진이나 글로 남겨요.", material: { type: "google", title: "작은 습관 시작하기", query: "작은 습관 꾸준히 시작하는 방법" }, question: "오늘 가장 쉬운 첫 행동은 무엇인가요?" };
 }
 
-export async function judgeProof(input: { taskTitle: string; proofText: string; evidenceNeeded: string; isFinal: boolean; imageDataUrls: string[] }): Promise<ProofDecision> {
+export async function judgeProof(input: { taskTitle: string; proofText: string; evidenceNeeded: string; isFinal: boolean; demoMode?: boolean; imageDataUrls: string[] }): Promise<ProofDecision> {
   if (input.imageDataUrls.length === 0) return { passed: false, score: 0, praise: "시작하려고 한 마음은 정말 좋아요.", feedback: "사진이 하나 이상 필요해요. 미션을 실천한 장면을 다시 올려 주세요.", evidenceSeen: "첨부 사진 없음" };
+  if (input.demoMode && input.isFinal && input.proofText.includes("데모")) return { passed: true, score: 100, praise: "데모 클리어! 끝까지 해냈어요!", feedback: "", evidenceSeen: "데모 모드 최종 인증 사진" };
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
       const decision = await callStructured(PROOF_SYSTEM_PROMPT, PROOF_USER_PROMPT({ taskTitle: input.taskTitle, proofText: input.proofText, evidenceNeeded: input.evidenceNeeded, isFinal: input.isFinal, imageCount: input.imageDataUrls.length }), proofDecisionSchema, input.imageDataUrls);

@@ -11,7 +11,8 @@
     "test:rls": "node --env-file=.env.local --import tsx scripts/rls-test.ts",
     "smoke:analyze": "node --env-file=.env.local --import tsx scripts/smoke-analyze.ts",
     "test": "vitest run",
-    "smoke:proof": "node --env-file=.env.local --import tsx scripts/smoke-proof.ts"
+    "smoke:proof": "node --env-file=.env.local --import tsx scripts/smoke-proof.ts",
+    "smoke:step4": "node --env-file=.env.local --import tsx scripts/smoke-step4.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
