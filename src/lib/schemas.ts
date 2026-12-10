@@ -27,6 +27,18 @@ export const analyzeResultSchema = z.object({
 
 export type AnalyzeResult = z.infer<typeof analyzeResultSchema>;
 
+export const todayResultSchema = z.object({
+  title: stringish,
+  detail: stringish,
+  proofHint: stringish,
+  material: z.object({ type: z.enum(["youtube", "google", "quote", "question"]), title: stringish, query: stringish }),
+  question: stringish,
+});
+export type TodayResult = z.infer<typeof todayResultSchema>;
+
+export const proofDecisionSchema = z.object({ passed: z.boolean(), score: z.number().int().min(0).max(100), praise: stringish, feedback: stringish, evidenceSeen: stringish });
+export type ProofDecision = z.infer<typeof proofDecisionSchema>;
+
 export const safeAnalyzeResult: AnalyzeResult = {
   title: "오늘의 작은 변화 시작하기",
   emoji: "🌱",

@@ -9,7 +9,9 @@
     "lint": "eslint",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
     "test:rls": "node --env-file=.env.local --import tsx scripts/rls-test.ts",
-    "smoke:analyze": "node --env-file=.env.local --import tsx scripts/smoke-analyze.ts"
+    "smoke:analyze": "node --env-file=.env.local --import tsx scripts/smoke-analyze.ts",
+    "test": "vitest run",
+    "smoke:proof": "node --env-file=.env.local --import tsx scripts/smoke-proof.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
