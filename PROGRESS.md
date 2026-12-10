@@ -21,11 +21,10 @@
 - [x] `scripts/rls-test.ts` 친구 계정 비공개 목표 차단 검증 스크립트 작성
 - [x] 로컬 화면 확인 — `http://localhost:3000/`에서 헤르미 로그인 화면 렌더링
 - [x] `npm run build` 통과
-- [ ] Supabase에 마이그레이션 적용 및 익명 로그인 활성화 — 사용자 SQL Editor 실행 필요
-- [ ] 데모 로그인 → 온보딩 → 홈 실제 흐름 확인
-- [ ] `npm run seed` 및 `npm run test:rls` 실제 통과
+- [x] Supabase에 마이그레이션 적용 및 익명 로그인 활성화 — 사용자 SQL Editor 실행 완료
+- [x] 데모 로그인 → 온보딩 → 홈 실제 흐름 확인
+- [x] `npm run seed` 및 `npm run test:rls` 실제 통과
 - [x] STEP 1 git 커밋
-- **블로커:** Supabase CLI가 설치되어 있지 않았고, 로컬 DB도 없어 자동 적용할 수 없습니다. `npx supabase`는 설치 확인했지만 연결된 원격 프로젝트 인증이 없어 SQL Editor 적용이 필요합니다.
 
 ## STEP 2 — 핵심 목표 생성/플랜 선택
 - [ ]
