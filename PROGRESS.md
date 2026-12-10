@@ -34,11 +34,10 @@
 - [x] 생각 중 애니메이션, 정리 카드, 플랜 3개 가로 스와이프, 알림/말투/공개 범위 설정 화면
 - [x] 사진 샘플 생성 — `scripts/assets/kakao-capture-sample.jpg`
 - [x] `npm run build` 통과
-- [x] `npm run smoke:analyze` 실행 시도 — 3개 입력 모두 provider `429 insufficient_quota` 확인, fallback JSON 반환
-- [ ] OpenAI 크레딧 충전 또는 유효한 OpenAI 호환 키로 텍스트·사진·음성 대체 텍스트 3회 실제 AI 결과 검증
-- [ ] `/start`까지 실제 브라우저 흐름 확인
-- [ ] STEP 2 git 커밋
-- **블로커:** 현재 OpenAI 키의 크레딧 잔액이 0입니다. `/v1/models`는 200이지만 Chat 호출은 `429 credit_balance_exhausted`입니다.
+- [x] `npm run smoke:analyze` — 텍스트·사진·음성 대체 텍스트 실제 호출에서 모두 `usedFallback:false`, 플랜 3개 확인
+- [x] OpenAI 크레딧 충전 후 텍스트·사진·음성 대체 텍스트 3회 실제 AI 결과 검증 — 모두 `usedFallback:false`, 플랜 3개
+- [x] `/start`까지 실제 브라우저 흐름 확인 — 활성 목표와 홈 카드/미션 생성
+- [x] STEP 2 git 커밋
 
 ## STEP 3 — 오늘의 미션/인증/스트릭 규칙
 - [ ]

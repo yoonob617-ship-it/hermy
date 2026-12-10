@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const stringish = z.preprocess((value) => Array.isArray(value) ? value.join(" / ") : value, z.string().min(1));
+
 export const planSchema = z.object({
   name: z.string().min(1),
   emoji: z.string().min(1),
@@ -11,15 +13,15 @@ export const planSchema = z.object({
 });
 
 export const analyzeResultSchema = z.object({
-  title: z.string().min(1),
+  title: stringish,
   emoji: z.string().min(1),
-  category: z.string().min(1),
-  currentState: z.string().min(1),
-  shortTermGoal: z.string().min(1),
-  summary: z.string().min(1),
-  evidenceNeeded: z.string().min(1),
-  dailyProofHint: z.string().min(1),
-  rewardIdea: z.string().min(1),
+  category: stringish,
+  currentState: stringish,
+  shortTermGoal: stringish,
+  summary: stringish,
+  evidenceNeeded: stringish,
+  dailyProofHint: stringish,
+  rewardIdea: stringish,
   plans: z.array(planSchema).length(3),
 });
 
