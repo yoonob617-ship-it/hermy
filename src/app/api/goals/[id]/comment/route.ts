@@ -1,0 +1,9 @@
+import { NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import { z } from "zod";
+const schema = z.object({ text: z.string().trim().min(1).max(500) });
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, ""); if (!token) return NextResponse.json({ error: "로그인이 필요해요." }, { status: 401 });
+  const auth = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { global: { headers: { Authorization: `Bearer ${token}` } } }); const { data: authData } = await auth.auth.getUser(token); if (!authData.user) return NextResponse.json({ error: "로그인이 만료됐어요." }, { status: 401 });
+  try { const { id } = await context.params; const { text } = schema.parse(await request.json()); const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { autoRefreshToken: false, persistSession: false } }); const { data: goal } = await admin.from("goals").select("id, user_id, title, visibility").eq("id", id).single(); if (!goal || goal.visibility !== "public" || goal.user_id === authData.user.id) return NextResponse.json({ error: "친구 공개 목표에만 댓글을 남길 수 있어요." }, { status: 403 }); const { data, error } = await admin.from("goal_comments").insert({ goal_id: id, user_id: authData.user.id, text }).select("id, goal_id, user_id, text, created_at").single(); if (error) return NextResponse.json({ error: error.message }, { status: 400 }); await admin.from("notifications").insert({ user_id: goal.user_id, goal_id: id, kind: "system", text: `${goal.title} 목표에 새 댓글이 도착했어요.`, channel: "app" }); return NextResponse.json({ comment: data }); } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "댓글을 남기지 못했어요." }, { status: 400 }); }
+}
