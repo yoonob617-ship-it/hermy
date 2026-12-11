@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>헤르미 — 하루를 끝내는 AI 코치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3eee2;--surface:#faf7ee;--soft:#e9e3d3;--navy:#09223f;--gray:#3f4346;--muted:#5f666d;--khaki:#5d6c58;--khaki-light:#a9b5a2;--blue:#2b6cb8;--blue-strong:#245c9e;--yellow:#ecc95f;--danger:#a63d33;--border:rgba(9,34,63,.16);--sans:Pretendard,-apple-system,"Segoe UI",sans-serif;--serif:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;--editorial:"Nanum Myeongjo","Noto Serif KR",serif;}
+*{box-sizing:border-box}html,body{margin:0;background:var(--navy);color:var(--navy)}body{font-family:var(--serif)}
+.slide{width:1920px;height:1080px;margin:40px auto;position:relative;overflow:hidden;background:var(--cream);padding:150px 220px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.slide:before,.slide:after{content:"";position:absolute;left:70px;right:70px;height:1px;background:var(--border)}.slide:before{top:104px}.slide:after{bottom:104px}
+.corner{position:absolute;font:600 16px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}.tl{top:56px;left:72px}.tr{top:56px;right:72px}.bl{bottom:56px;left:72px}.br{bottom:56px;right:72px}
+.kicker{font:600 18px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:34px}.hair{display:inline-block;width:38px;height:1px;background:var(--blue);vertical-align:middle;margin-right:15px}
+h1,h2,h3,p{margin:0}.hero{font:800 112px/1.12 var(--editorial);letter-spacing:-.04em}.hero em{font-style:normal;color:var(--blue)}.accent{font:700 58px/1.3 var(--editorial)}.h2{font:700 54px/1.25 var(--serif)}.body{font:400 27px/1.65 var(--serif);color:var(--gray)}.small{font:400 19px/1.55 var(--serif);color:var(--muted)}.meta{position:absolute;bottom:142px;left:220px;right:220px;display:flex;justify-content:space-between;font:600 15px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.dark{background:var(--navy);color:var(--cream)}.dark:before,.dark:after{background:rgba(243,238,226,.24)}.dark .corner,.dark .kicker,.dark .meta{color:var(--khaki-light)}.dark .body{color:var(--cream)}.dark .hair{background:var(--yellow)}.dark .accent{color:var(--cream)}
+.board{background:var(--khaki);color:var(--cream)}.board:before,.board:after{background:rgba(243,238,226,.28)}.board .corner,.board .kicker,.board .meta{color:var(--khaki-light)}.board .body{color:var(--cream)}.board .hair{background:var(--yellow)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.card{background:var(--surface);border:1px solid var(--border);padding:28px 30px;min-height:180px}.card h4{font:700 27px/1.3 var(--serif);margin-bottom:14px}.card p{font:400 21px/1.55 var(--serif);color:var(--gray)}.number{font:600 16px var(--sans);letter-spacing:.15em;color:var(--blue-strong);margin-bottom:20px}
+.timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:60px}.step{border-top:2px solid var(--blue);padding:22px 18px 0 0;min-height:180px}.step b{font:600 17px var(--sans);letter-spacing:.12em;color:var(--blue-strong)}.step h4{font:700 25px/1.3 var(--serif);margin:18px 0 10px}.step p{font-size:19px;line-height:1.5;color:var(--gray)}
+.quote{border-left:5px solid var(--blue);padding:20px 30px;margin-top:44px;font:700 40px/1.45 var(--editorial)}.mock{background:var(--surface);border:1px solid var(--border);padding:24px 30px;box-shadow:0 8px 16px rgba(9,34,63,.08)}.mock .label{font:600 14px var(--sans);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.mock .line{border-bottom:1px solid var(--border);padding:15px 0;font-size:22px}.mock .accent-text{color:var(--blue-strong);font-weight:700}.pill{display:inline-block;border:1px solid var(--border-strong);padding:6px 12px;margin-right:8px;font:600 14px var(--sans);letter-spacing:.06em}.warn{color:var(--danger)}.ok{color:var(--khaki)}
+.links a{color:var(--blue-strong);text-decoration:underline;text-underline-offset:4px}.footer-note{position:absolute;left:220px;right:220px;bottom:150px;font:400 17px var(--sans);color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:start}.rule{border-top:1px solid var(--border);padding-top:18px;margin-top:18px}.big-num{font:800 96px var(--editorial);color:var(--blue)}
+.mascot{position:absolute;right:180px;top:155px;width:220px;height:220px}.mascot.small{right:190px;top:170px;width:150px;height:150px}.mascot.bottom{right:230px;bottom:145px;top:auto;width:190px;height:190px}.mascot .body{fill:#ecc95f}.mascot .wing{fill:#f3d779}.mascot .line{fill:none;stroke:#09223f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mascot .beak{fill:#2b6cb8}.mascot .leg{fill:none;stroke:#5d6c58;stroke-width:7;stroke-linecap:round}.mascot .eye{fill:#09223f}
+button{position:fixed;z-index:10;top:50%;font:600 28px var(--sans);border:1px solid rgba(243,238,226,.35);background:var(--navy);color:var(--cream);padding:12px 18px;cursor:pointer}#prev{left:18px}#next{right:18px}button:focus{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:900px){.slide{transform-origin:top left;margin:0;scale:.5}.slide + .slide{margin-top:-540px}.hero{font-size:80px}}
+</style>
+</head>
+<body>
+<button id="prev" aria-label="이전 장">←</button><button id="next" aria-label="다음 장">→</button>
+
+<section class="slide">
+<span class="corner tl">DANTE LABS · FINAL</span><span class="corner tr">AI COACH · 2026</span><span class="corner bl">윤오비 · 01분반</span><span class="corner br">01 / 11</span>
+<div class="kicker"><span class="hair"></span>기말 프로젝트 공개</div>
+<h1 class="hero">하루를<br><em>끝내는</em> AI 코치</h1>
+<svg class="mascot" viewBox="0 0 220 220" aria-label="헤르미 병아리 캐릭터" role="img"><ellipse class="body" cx="110" cy="112" rx="66" ry="72"/><path class="wing" d="M58 112c-27 5-38 28-29 45 17 5 34-5 46-22z"/><path class="wing" d="M162 112c27 5 38 28 29 45-17 5-34-5-46-22z"/><circle class="eye" cx="86" cy="91" r="7"/><circle class="eye" cx="134" cy="91" r="7"/><path class="beak" d="M98 105h24l-12 18z"/><path class="line" d="M80 60c12-22 48-27 65-4"/><path class="leg" d="M88 177l-8 20m52-20 8 20m-18-1H77m58 0h-2"/></svg>
+<p class="body" style="max-width:1050px;margin-top:42px">헤르미 · 고민을 오늘 할 일로 바꾸고,<br>끝까지 인증하게 만드는 개인 코칭 서비스</p>
+<div class="footer-note links">써 보는 곳 · <a href="https://hermy-pied.vercel.app" target="_blank">hermy-pied.vercel.app</a>　저장소 · <a href="https://github.com/yoonob617-ship-it/hermy" target="_blank">GitHub 공개 저장소</a></div>
+<div class="meta"><span>윤오비 · AI빅데이터MBA 01분반</span><span>SLIDE · 01</span></div>
+</section>
+
+<section class="slide dark">
+<span class="corner tl">CHAPTER · 01</span><span class="corner tr">THE PROBLEM</span><span class="corner bl">WHY NOW</span><span class="corner br">02 / 11</span>
+<div class="kicker"><span class="hair"></span>누가 쓰는가</div>
+<h2 class="accent">고민은 많은데,<br>혼자서는 끝까지 못 가는 사람.</h2>
+<div class="quote">앱은 알림을 주지만,<br>판단하고 다음 행동을 정해 주지는 않는다.</div>
+<p class="body" style="max-width:1080px;margin-top:46px">헤르미는 목표를 세우는 순간보다, 오늘 실제로 했는지를 확인하고 다음 분기를 만드는 순간에 집중한다.</p>
+<div class="meta"><span>USER · DAILY GOAL</span><span>SLIDE · 02</span></div>
+</section>
+
+<section class="slide">
+<span class="corner tl">CHAPTER · 02</span><span class="corner tr">ONE DAY WITH HERMY</span><span class="corner bl">THE FLOW</span><span class="corner br">03 / 11</span>
+<div class="kicker"><span class="hair"></span>하루의 흐름</div>
+<h2 class="h2">고민이 들어오면,<br>하루의 행동으로 바뀐다.</h2>
+<div class="timeline">
+<div class="step"><b>01 · 입력</b><h4>말한다</h4><p>음성 고민과 인바디 사진을 홈 화면에서 보낸다.</p></div>
+<div class="step"><b>02 · 계획</b><h4>고른다</h4><p>정리 카드와 플랜 3개 중 하나를 선택한다.</p></div>
+<div class="step"><b>03 · 코칭</b><h4>받는다</h4><p>Slack에 오늘 미션·자료·질문이 도착한다.</p></div>
+<div class="step"><b>04 · 인증</b><h4>보인다</h4><p>사진을 올리면 AI가 과제 적합성을 판정한다.</p></div>
+<div class="step"><b>05 · 분기</b><h4>달라진다</h4><p>미완료면 잔소리, 달성하면 보상과 다음 레벨이다.</p></div>
+<div class="step"><b>06 · 회고</b><h4>남는다</h4><p>성공 일기와 트로피로 행동의 흔적을 남긴다.</p></div>
+</div>
+<div class="meta"><span>THE COACHING LOOP</span><span>SLIDE · 03</span></div>
+</section>
+
+<section class="slide board">
+<span class="corner tl">CHAPTER · 03</span><span class="corner tr">AGENT ROLE</span><span class="corner bl">BUILD + RUN</span><span class="corner br">04 / 11</span>
+<div class="kicker"><span class="hair"></span>에이전트가 맡은 단계</div>
+<h2 class="accent">헤르메스는 두 겹으로 작동한다.</h2>
+<div class="grid" style="margin-top:55px;grid-template-columns:1fr 1fr">
+<div class="card"><div class="number">01 · 개발 에이전트</div><h4>서비스를 직접 만든다</h4><p>인증, 목표, 이미지 판정, 스트릭, 보상, 친구 공개, PWA와 Slack 연동을 구현하고 테스트·배포한다.</p></div>
+<div class="card"><div class="number">02 · 운영 에이전트</div><h4>매일 사용자를 깨운다</h4><p>15분마다 due를 확인하고, 설정된 슬롯에만 check-in을 보낸다. 미완료 과제에만 grace period 뒤 nag를 보낸다.</p></div>
+</div>
+<p class="body" style="margin-top:45px;color:var(--cream)">나는 앱 화면·Slack·작동 로그·배포 상태를 확인한다. 에이전트가 행동을 제안해도 최종 목표와 발표 자료는 내가 승인한다.</p>
+<div class="meta"><span>HUMAN IN THE LOOP</span><span>SLIDE · 04</span></div>
+</section>
+
+<section class="slide">
+<span class="corner tl">CHAPTER · 04</span><span class="corner tr">LIVE DEMO</span><span class="corner bl">5 MINUTE TALK</span><span class="corner br">05 / 11</span>
+<div class="kicker"><span class="hair"></span>짧은 시연</div>
+<h2 class="h2">말하고, 고르고, 인증한다.</h2>
+<svg class="mascot small" viewBox="0 0 220 220" aria-label="헤르미 병아리 캐릭터" role="img"><ellipse class="body" cx="110" cy="112" rx="66" ry="72"/><path class="wing" d="M58 112c-27 5-38 28-29 45 17 5 34-5 46-22z"/><path class="wing" d="M162 112c27 5 38 28 29 45-17 5-34-5-46-22z"/><circle class="eye" cx="86" cy="91" r="7"/><circle class="eye" cx="134" cy="91" r="7"/><path class="beak" d="M98 105h24l-12 18z"/><path class="line" d="M80 60c12-22 48-27 65-4"/><path class="leg" d="M88 177l-8 20m52-20 8 20m-18-1H77m58 0h-2"/></svg>
+<div class="two" style="margin-top:45px">
+<div class="mock"><div class="label">INPUT · IPHONE PWA</div><div class="line">“회사 일 때문에 야식이 늘어서 3kg 쪘어”</div><div class="line">인바디 사진 → 정리 카드</div><div class="line"><span class="pill">플랜 1</span><span class="pill">플랜 2</span><span class="pill">플랜 3</span></div><div class="line"><span class="accent-text">선택 · 강력한 말투</span></div></div>
+<div class="mock"><div class="label">OUTPUT · SLACK + APP LOG</div><div class="line">오늘의 미션 · 자료 · 질문</div><div class="line">식단 사진 → 통과 / 불통과</div><div class="line">미완료 → 3시간 뒤 nag</div><div class="line"><span class="accent-text">6일 → 7일 뱃지 → 레벨업</span></div><div class="line">병아리 버튼 → 나의 걸음 분석</div></div>
+</div>
+<p class="small" style="margin-top:40px">시연 순서: 입력 → 플랜 선택 → Slack 알림 → 올바른 사진/엉뚱한 사진 판정 → 인증 → 보상.</p>
+<div class="meta"><span>DEMO PATH</span><span>SLIDE · 05</span></div>
+</section>
+
+<section class="slide dark">
+<span class="corner tl">CHAPTER · 05</span><span class="corner tr">EVIDENCE</span><span class="corner bl">NOT JUST A CHATBOT</span><span class="corner br">06 / 11</span>
+<div class="kicker"><span class="hair"></span>결과가 맞다는 근거</div>
+<h2 class="accent">AI가 진짜 보고,<br>운영이 진짜 기억한다.</h2>
+<div class="two" style="margin-top:54px">
+<div class="card"><div class="number">근거 01 · 시각 판정</div><h4>맞는 사진과 엉뚱한 사진이 다르게 처리된다.</h4><p>식단 사진은 인증 통과, 과제와 무관한 사진은 불통과. 같은 흐름에서 두 결과를 비교 시연한다.</p></div>
+<div class="card"><div class="number">근거 02 · 슬롯과 로그</div><h4>한 슬롯 한 알림, 결과는 양쪽에 남는다.</h4><p>notify slot으로 중복 check-in을 막고, 앱 작동 로그와 Slack 메시지에 같은 미션 맥락을 남긴다.</p></div>
+</div>
+<p class="body" style="margin-top:43px">친구 화면에서는 공개 목표만 보이고 비공개 목표는 보이지 않는다. 기능의 결과뿐 아니라 권한의 결과도 확인한다.</p>
+<div class="meta"><span>PROOF · IMAGE / LOG / RLS</span><span>SLIDE · 06</span></div>
+</section>
+
+<section class="slide">
+<span class="corner tl">APPENDIX · 01</span><span class="corner tr">DOMAIN KNOWLEDGE</span><span class="corner bl">WHY IT WORKS</span><span class="corner br">07 / 11</span>
+<div class="kicker"><span class="hair"></span>내 분야 지식이 들어간 곳</div>
+<h2 class="h2">습관의 문제를 기능의 순서로 번역했다.</h2>
+<div class="grid" style="margin-top:55px">
+<div class="card"><div class="number">행동 설계</div><h4>작은 오늘 과제</h4><p>거대한 목표를 하루의 판단 기준 하나와 인증 가능한 행동으로 줄인다.</p></div>
+<div class="card"><div class="number">피드백 설계</div><h4>즉시 판정</h4><p>완료 여부를 바로 알려 다음 행동을 선택하게 한다. 무작정 칭찬하지 않는다.</p></div>
+<div class="card"><div class="number">동기 설계</div><h4>스트릭과 분기</h4><p>7일 뱃지·치팅권·레벨업으로 반복을 보상하고 실패에는 다른 강도의 개입을 준다.</p></div>
+</div>
+<p class="body" style="margin-top:48px">AI의 역할은 답을 길게 쓰는 것이 아니라, 사용자의 상태를 다음 행동으로 연결하는 것이다.</p>
+<div class="meta"><span>BEHAVIOR · FEEDBACK · MOTIVATION</span><span>SLIDE · 07</span></div>
+</section>
+
+<section class="slide board">
+<span class="corner tl">APPENDIX · 02</span><span class="corner tr">COST + MAINTENANCE</span><span class="corner bl">OPERATIONS</span><span class="corner br">08 / 11</span>
+<div class="kicker"><span class="hair"></span>한 달 비용과 갱신</div>
+<h2 class="accent">현재 사용량 기준, 월 0원.</h2>
+<div class="grid" style="margin-top:55px;grid-template-columns:repeat(4,1fr)">
+<div class="card"><div class="number">HOSTING</div><h4>Vercel</h4><p>현재 무료 플랜. 사용량과 빌드 한도를 넘으면 플랜 검토.</p></div>
+<div class="card"><div class="number">DATA + AUTH</div><h4>Supabase</h4><p>현재 무료 플랜. DB·Auth·스토리지 사용량을 확인.</p></div>
+<div class="card"><div class="number">MAIL</div><h4>Gmail SMTP</h4><p>앱 비밀번호 기반. 필요 시 비밀번호를 폐기하고 재발급.</p></div>
+<div class="card"><div class="number">MESSAGING</div><h4>Slack</h4><p>기존 워크스페이스 사용. API/메시지 한도에 따라 갱신.</p></div>
+</div>
+<p class="body" style="margin-top:46px;color:var(--cream)">갱신은 자동 결제가 아니라 각 서비스 대시보드의 사용량·한도·앱 비밀번호 상태를 월 1회 확인하는 방식이다.</p>
+<div class="meta"><span>0 KRW / MONTH · CURRENT USE</span><span>SLIDE · 08</span></div>
+</section>
+
+<section class="slide">
+<span class="corner tl">APPENDIX · 03</span><span class="corner tr">SCALE + LIMITS</span><span class="corner bl">NEXT</span><span class="corner br">09 / 11</span>
+<div class="kicker"><span class="hair"></span>넓히는 방법과 한계</div>
+<h2 class="h2">코칭의 범위는 넓히되,<br>판단의 경계는 좁게 둔다.</h2>
+<div class="two" style="margin-top:48px">
+<div><div class="rule"><b>확장</b><p class="body" style="font-size:23px">목표 템플릿·팀 코칭·주간 리포트·캘린더 연동·더 많은 행동 증거를 추가한다.</p></div><div class="rule"><b>확장</b><p class="body" style="font-size:23px">사용자별 말투·개입 강도·알림 시간대를 학습하고, 목표·수행·실패 패턴을 따뜻한 개인 리포트로 돌려준다.</p></div></div>
+<div><div class="rule"><b class="warn">한계</b><p class="body" style="font-size:23px">이미지 판정은 의료 판단이 아니며, 사진만으로 실제 행동을 완전히 보장하지 못한다.</p></div><div class="rule"><b class="warn">한계</b><p class="body" style="font-size:23px">무료 서비스의 발송·저장·AI 사용량 한도와 개인정보 보호 책임이 남는다.</p></div></div>
+</div>
+<div class="meta"><span>DESIGN FOR TRUST</span><span>SLIDE · 09</span></div>
+</section>
+
+<section class="slide dark">
+<span class="corner tl">APPENDIX · 04</span><span class="corner tr">CHANGE LOG</span><span class="corner bl">FROM MIDTERM TO FINAL</span><span class="corner br">10 / 11</span>
+<div class="kicker"><span class="hair"></span>주제 변경 안내</div>
+<h2 class="accent">중간고사 프로젝트에서<br>헤르미로 바꿨다.</h2>
+<div class="two" style="margin-top:52px">
+<div><p class="body">중간고사 구현물은 드레스 미러였다. 이번 기말 발표에서는 그 프로젝트를 이어 발표하지 않고, 새로 만든 헤르미만 발표한다.</p></div>
+<div class="mock"><div class="label">기말 발표 기준</div><div class="line">서비스: 헤르미</div><div class="line">운영 기록: PROGRESS.md</div><div class="line">배포: Vercel + Supabase</div><div class="line">메시지: Slack + 앱 알림</div></div>
+</div>
+<p class="body" style="margin-top:45px">변경 이유: 단순한 기능 시연보다, 개발 에이전트와 운영 에이전트가 함께 사용자의 행동을 끝까지 연결하는 서비스를 보여 주기 위해서다.</p>
+<div class="meta"><span>TOPIC CHANGE · EXPLAINED</span><span>SLIDE · 10</span></div>
+</section>
+
+<section class="slide">
+<span class="corner tl">APPENDIX · 05</span><span class="corner tr">CLOSE</span><span class="corner bl">HERMY</span><span class="corner br">11 / 11</span>
+<div class="kicker"><span class="hair"></span>마지막 질문</div>
+<h2 class="hero" style="font-size:100px">동기부여가<br><em>필요해?</em></h2>
+<svg class="mascot bottom" viewBox="0 0 220 220" aria-label="헤르미 병아리 캐릭터" role="img"><ellipse class="body" cx="110" cy="112" rx="66" ry="72"/><path class="wing" d="M58 112c-27 5-38 28-29 45 17 5 34-5 46-22z"/><path class="wing" d="M162 112c27 5 38 28 29 45-17 5-34-5-46-22z"/><circle class="eye" cx="86" cy="91" r="7"/><circle class="eye" cx="134" cy="91" r="7"/><path class="beak" d="M98 105h24l-12 18z"/><path class="line" d="M80 60c12-22 48-27 65-4"/><path class="leg" d="M88 177l-8 20m52-20 8 20m-18-1H77m58 0h-2"/></svg>
+<p class="body" style="max-width:950px;margin-top:46px">헤르미는 대신 살아 주지 않는다.<br>다만 오늘 해야 할 일을 작게 만들고,<br>했는지 확인하고, 다음 행동을 이어 준다.</p>
+<div class="footer-note links"><a href="https://hermy-pied.vercel.app" target="_blank">hermy-pied.vercel.app</a>　·　<a href="https://github.com/yoonob617-ship-it/hermy" target="_blank">github.com/yoonob617-ship-it/hermy</a></div>
+<div class="meta"><span>THANK YOU</span><span>SLIDE · 11</span></div>
+</section>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=(n+slides.length)%slides.length;slides.forEach((s,k)=>s.style.display=k===i?'block':'none');window.scrollTo(0,0)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){show(i+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){show(i-1)}});
+document.getElementById('next').onclick=()=>show(i+1);document.getElementById('prev').onclick=()=>show(i-1);show(0);
+</script>
+</body>
+</html>
