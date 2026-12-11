@@ -31,13 +31,25 @@ export default function Home() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   async function loadProfileAndGoals(userId: string) {
-    const [{ data: profileData, error: profileError }, { data: goalData, error: goalError }] = await Promise.all([
+    const [{ data: profileData, error: profileError }, { data: goalData, error: goalError }, { data: userResult }] = await Promise.all([
       supabase.from("profiles").select("id, handle, display_name, avatar_emoji").eq("id", userId).single(),
       supabase.from("goals").select("id, title, emoji, summary, streak, level, status, visibility, levelup_offered").eq("user_id", userId).order("created_at", { ascending: false }),
+      supabase.auth.getUser(),
     ]);
     if (profileError && profileError.code !== "PGRST116") setError(profileError.message);
     if (goalError) setError(goalError.message);
-    setProfile(profileData); setGoals(goalData ?? []);
+    let rememberedProfile = profileData;
+    if (!rememberedProfile && userResult.user) {
+      const emailName = (userResult.user.email?.split("@")[0] ?? "헤르미 사용자").replace(/[^a-zA-Z0-9가-힣._-]/g, "").slice(0, 18) || "헤르미 사용자";
+      const fallback = { id: userId, handle: `@user_${userId.replaceAll("-", "").slice(0, 10)}`, display_name: emailName, avatar_emoji: "🐥" };
+      const { data: createdProfile } = await supabase.from("profiles").upsert(fallback, { onConflict: "id" }).select("id, handle, display_name, avatar_emoji").single();
+      rememberedProfile = createdProfile;
+    } else if (rememberedProfile && !rememberedProfile.display_name && userResult.user) {
+      const displayName = (userResult.user.email?.split("@")[0] ?? "헤르미 사용자").replace(/[^a-zA-Z0-9가-힣._-]/g, "").slice(0, 18) || "헤르미 사용자";
+      const { data: enrichedProfile } = await supabase.from("profiles").update({ display_name: displayName }).eq("id", userId).select("id, handle, display_name, avatar_emoji").single();
+      rememberedProfile = enrichedProfile ?? rememberedProfile;
+    }
+    setProfile(rememberedProfile); setGoals(goalData ?? []);
   }
   async function loadSession() {
     setLoading(true); setError("");
@@ -59,14 +71,15 @@ export default function Home() {
   }, []);
   if (loading) return <main className="shell"><div className="loading-card">헤르미가 준비 중이에요… 🐥</div></main>;
   if (!user) return <LoginPanel message={message} error={error} onMessage={setMessage} onError={setError} />;
-  if (!profile || profile.handle.startsWith("@user_")) return <Onboarding user={user} onComplete={loadSession} error={error} />;
+  if (!profile) return <Onboarding user={user} onComplete={loadSession} error={error} />;
   return <Dashboard profile={profile} goals={goals} onRefresh={() => loadProfileAndGoals(user.id)} onSignOut={() => supabase.auth.signOut()} />;
 }
 
 function LoginPanel({ message, error, onMessage, onError }: { message: string; error: string; onMessage: (value: string) => void; onError: (value: string) => void }) {
-  const [email, setEmail] = useState(""); const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState(() => typeof window === "undefined" ? "" : window.localStorage.getItem("hermy:last-email") ?? ""); const [busy, setBusy] = useState(false);
   async function magicLink(event: FormEvent) {
     event.preventDefault(); setBusy(true); onError(""); onMessage("");
+    window.localStorage.setItem("hermy:last-email", email.trim());
     const { error: signInError } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin } });
     if (signInError) onError(signInError.message); else onMessage("메일함의 로그인 링크를 눌러 주세요."); setBusy(false);
   }
